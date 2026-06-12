@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarea 2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body id="back">
+    <h1>Calculadora de IMC</h1>
+    <p>El índice de masa corporal se calcula con la fórmula</p>
+    <p><strong>IMC = peso / (altura * altura)</strong></p>
+
+    <label for="peso">Peso (Kg):</label>
+    <input type="number" id="peso" placeholder="Ej: 70">
+
+    <label for="altura">Altura (m):</label>
+    <input type="number" id="altura" step="0.01" placeholder="Ej: 1.70">
+
+    <button onclick="calcularIMC()">Calcular IMC</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function calcularIMC() {
+            let peso = Number(document.getElementById('peso').value);
+            let altura = Number(document.getElementById('altura').value);
+            let resultadoDiv = document.getElementById('resultado');
+
+            if (isNaN(peso) || isNaN(altura)) {
+                resultadoDiv.innerHTML = 'Error: Valida que los datos sean numéricos';
+                return;
+            }
+            if (peso <= 0 || altura <= 0) {
+                resultadoDiv.innerHTML = 'Error: Valida que los datos sean mayores que 0';
+                return;
+            }
+            if (altura > 3) {
+                resultadoDiv.innerHTML = 'Error: Valida que la altura sea correcta';
+                return;
+            }
+            if (peso > 300) {
+                resultadoDiv.innerHTML = 'Error: Valida que el peso no sea mayor a 300kg';
+                return;
+            }
+
+            let imc = Math.round(peso / (altura * altura));
+            let estado = "";  
+
+            
+            if (imc < 18.5) {
+                estado = "Bajo Peso";
+            } else if (imc < 25) {
+                estado = "Peso Ideal";
+            } else if (imc < 30) {
+                estado = "Sobre Peso";
+            } else {
+                estado = "Obesidad";
+            }
+
+            
+            resultadoDiv.innerHTML = `
+                <strong>Resultados:</strong><br><br>
+                Peso: ${peso} kg<br>
+                Altura: ${altura} m<br>
+                IMC: ${imc}<br>
+                Estado: ${estado}
+            `;
+        }
+    </script>
+</body>
+</html>
